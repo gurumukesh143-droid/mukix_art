@@ -1,0 +1,6 @@
+{
+  "name": "MUKIX_ART – Custom Art & Wall Painting Studio",
+  "description": "Bespoke canvas paintings, realistic portraits, digital illustrations, and professional wall painting murals by MUKIX_ART (@mukix_art).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

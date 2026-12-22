@@ -1,0 +1,446 @@
+{
+  "entities": {
+    "Artwork": {
+      "title": "Artwork",
+      "description": "Portfolio artwork, wall mural, portrait, sketch, or digital illustration displayed in the MUKIX_ART gallery and Instagram preview.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Artwork title displayed in the gallery and lightbox."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Portraits",
+            "Canvas Painting",
+            "Wall Painting",
+            "Murals",
+            "Sketches",
+            "Digital Art"
+          ],
+          "description": "Primary portfolio filter category."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Curatorial note or story behind the artwork."
+        },
+        "medium": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Medium and surface (e.g., Acrylic & gold leaf on linen)."
+        },
+        "dimensions": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Physical dimensions or wall coverage area."
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 12,
+          "description": "Year created."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000,
+          "description": "Public URL, bundled asset path, or compressed image data URI."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the artwork appears in the homepage featured showcase."
+        },
+        "showInInstagram": {
+          "type": "boolean",
+          "description": "Whether the artwork appears in the Instagram gallery strip."
+        },
+        "aspect": {
+          "type": "string",
+          "enum": ["landscape", "portrait", "square"],
+          "description": "Layout aspect ratio hint for masonry display."
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Sorting position in the portfolio."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last updated timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "description",
+        "imageUrl",
+        "featured",
+        "showInInstagram",
+        "aspect",
+        "displayOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Editable art studio service section with offerings list and inquiry routing.",
+      "type": "object",
+      "properties": {
+        "categoryKey": {
+          "type": "string",
+          "enum": [
+            "custom-artwork",
+            "portrait-sketching",
+            "wall-painting",
+            "illustration-digital"
+          ]
+        },
+        "categoryTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "indexLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 10
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300000
+        },
+        "items": {
+          "type": "array",
+          "description": "Sub-services offered inside this category (max 20 items)."
+        },
+        "ctaLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "inquiryType": {
+          "type": "string",
+          "enum": ["custom-art", "wall-painting"]
+        },
+        "displayOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "categoryKey",
+        "categoryTitle",
+        "indexLabel",
+        "summary",
+        "description",
+        "imageUrl",
+        "items",
+        "ctaLabel",
+        "inquiryType",
+        "displayOrder",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Client review with optional customer photo and moderation approval flag.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "roleOrLocation": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "review": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "rating": {
+          "type": "number"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 250000
+        },
+        "projectType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "review",
+        "rating",
+        "approved",
+        "createdAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Private customer inquiry containing PII for custom art requests, wall painting bookings, or contact messages.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["custom-art", "wall-painting", "contact"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "new",
+            "reviewed",
+            "quoted",
+            "in-progress",
+            "completed",
+            "archived"
+          ]
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "artService": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "artworkSize": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "preferredStyle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "budgetRange": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "deliveryDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "wallDimensions": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "wallLocation": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "wallSetting": {
+          "type": "string",
+          "enum": ["", "Indoor", "Outdoor", "Both"]
+        },
+        "designPreference": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "projectAddress": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "preferredSchedule": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2500
+        },
+        "referenceImageUrl": {
+          "type": "string",
+          "maxLength": 300000
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "type",
+        "status",
+        "customerName",
+        "email",
+        "description",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudioSettings": {
+      "title": "StudioSettings",
+      "description": "Editable studio profile, hero copy, about narrative, contact channels, and map location.",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "heroHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "aboutHeading": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "aboutBody": {
+          "type": "string",
+          "maxLength": 2500
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "locationName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "locationAddress": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "googleMapsQuery": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "studioHours": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "footerQuote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["brandName", "email", "whatsappNumber", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authoritative admin role record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "editor"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/artworks/{artworkId}": {
+      "schema": { "$ref": "#/entities/Artwork" },
+      "description": "Publicly viewable portfolio gallery and Instagram feed items; managed strictly by admins."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Publicly viewable art studio service categories; managed strictly by admins."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Approved customer reviews are publicly readable; public submissions default to approved=false for admin moderation."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer custom art orders, wall painting consultations, and contact inquiries (PII). Public create only; admin-only read/update/delete."
+    },
+    "/studioSettings/{settingsId}": {
+      "schema": { "$ref": "#/entities/StudioSettings" },
+      "description": "Publicly readable editable studio details (location, Google Maps query, copy, contact); admin-only writes."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "RBAC admin registry. Readable and writable strictly by existing admins."
+    }
+  }
+}
